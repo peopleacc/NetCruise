@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --brand-orange: #ff7a18; /* primary orange */
+  --brand-orange-600: #ff6a00; /* hover / stronger */
+  --brand-orange-300: #ffd6b8; /* light accent */
+  --brand-dark: #0b1220;
+  --brand-black: #05060a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Brand utility helpers used across components */
+.bg-brand-orange { background-color: var(--brand-orange) !important; }
+.hover\:bg-orange-600:hover { background-color: var(--brand-orange-600) !important; }
+.text-brand-orange { color: var(--brand-orange) !important; }
+.border-brand-orange { border-color: var(--brand-orange) !important; }
+.ring-brand-orange { box-shadow: 0 0 0 3px rgba(255,122,24,0.12) !important; }
+.bg-brand-dark { background-color: var(--brand-dark) !important; }
+.text-brand-dark { color: var(--brand-dark) !important; }
+.bg-brand-black { background-color: var(--brand-black) !important; }
+
+/* subtle orange gradient utility */
+.bg-brand-orange-gradient {
+  background: linear-gradient(90deg, rgba(255,122,24,0.08) 0%, rgba(255,122,24,0.14) 50%, rgba(255,122,24,0.08) 100%);
+}
+
+/* small helper for soft orange glow */
+.soft-orange-glow {
+  box-shadow: 0 8px 30px rgba(255,122,24,0.12);
+}
